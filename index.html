@@ -1430,7 +1430,7 @@
 
       <div class="fact-row">
         <div class="fact"><div class="k">玩家人數</div><div class="v">2–6 <small>人</small></div></div>
-        <div class="fact"><div class="k">遊戲時間</div><div class="v">約 30–45 <small>分鐘</small></div></div>
+        <div class="fact"><div class="k">遊戲時間</div><div class="v">30 <small>分鐘以上</small></div></div>
         <div class="fact"><div class="k">類型</div><div class="v text">生態策略 · 策略思考</div></div>
         <div class="fact"><div class="k">支援玩法</div><div class="v text">現場 / 遠距聯機</div></div>
         <div class="fact"><div class="k">難度</div><div class="v"><span class="difficulty" role="img" aria-label="難度 5 / 5"><span>難度</span><span class="stars" aria-hidden="true"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span></span><span>5/5</span></span></div></div>
@@ -1632,8 +1632,8 @@
       playersMax: 6,
       minutes: 38,
       minutesMin: 30,
-      minutesMax: 45,
-      minutesLabel: '30–45',
+      minutesMax: 120,
+      minutesLabel: '30 分鐘以上',
       types: ['生態策略', '策略思考'],
       modes: ['onsite', 'remote'],
       url: 'https://life-frontier.champion-william.workers.dev/',
@@ -1757,7 +1757,7 @@
     c1.innerHTML = '<b>' + game.playersMin + '–' + game.playersMax + '</b> 人';
     chips.appendChild(c1);
     var c2 = el('span', 'chip');
-    c2.innerHTML = '約 <b>' + minutesText(game) + '</b> 分鐘';
+    c2.innerHTML = minutesText(game).indexOf('以上') !== -1 ? '<b>' + minutesText(game) + '</b>' : '約 <b>' + minutesText(game) + '</b> 分鐘';
     chips.appendChild(c2);
     game.types.forEach(function (t) { chips.appendChild(el('span', 'chip', t)); });
     body.appendChild(chips);
@@ -1916,7 +1916,7 @@
     c1.innerHTML = '<b>' + game.playersMin + '–' + game.playersMax + '</b> 人';
     chips.appendChild(c1);
     var c2 = el('span', 'chip');
-    c2.innerHTML = '約 <b>' + minutesText(game) + '</b> 分鐘';
+    c2.innerHTML = minutesText(game).indexOf('以上') !== -1 ? '<b>' + minutesText(game) + '</b>' : '約 <b>' + minutesText(game) + '</b> 分鐘';
     chips.appendChild(c2);
     game.types.forEach(function (t) { chips.appendChild(el('span', 'chip', t)); });
     game.modes.forEach(function (m) { chips.appendChild(el('span', 'chip', MODE_LABELS[m])); });

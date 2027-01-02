@@ -1651,7 +1651,7 @@
     if (game.modes.length >= 3) return '三種玩法皆可';
     return game.modes.map(function (m) { return MODE_LABELS[m]; }).join(' / ');
   }
-  function minutesText(game) { return game.minutesLabel || game.minutes; }
+  function minutesText(game) { return String(game.minutesLabel || game.minutes); }
   function difficultyStars(n) {
     var html = '<span class="difficulty" role="img" aria-label="難度 ' + n + ' / 5"><span>難度</span><span class="stars" aria-hidden="true">';
     for (var i = 1; i <= 5; i++) html += '<span class="' + (i <= n ? 'star-on' : 'star-off') + '">★</span>';
